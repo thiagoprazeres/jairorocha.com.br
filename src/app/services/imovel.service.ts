@@ -17,6 +17,10 @@ export class ImovelService {
   private allImoveis$: Observable<Imovel[]> | null = null;
   private http = inject(HttpClient);
 
+  private readonly catalogo$ = this.http.get<Imovel[]>(`${this.apiUrl}/imoveis`).pipe(
+    shareReplay({ bufferSize: 1, refCount: true }),
+  );
+
   constructor() {}
 
   /*findAllReferenceCodes(): Observable<string[]> {
@@ -43,7 +47,7 @@ export class ImovelService {
   }
 
   getAllImoveis(): Observable<Imovel[]> {
-    return this.http.get<Imovel[]>(`${this.apiUrl}/imoveis`);
+    return this.catalogo$;
   }
 
   findByDestaqueNoBanner(destaqueOrDestaqueNoBanner: boolean): Observable<Imovel[]> {

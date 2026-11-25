@@ -164,7 +164,12 @@
     </label>
     <label class="grid gap-1 text-sm font-medium">
       Bairro, cidade, nome ou código
-      <input #termo name="q" type="search" class="input w-full" placeholder="Ex.: Boa Viagem" />
+      <input #termo name="q" type="search" list="sugestoes-home" autocomplete="off" (focus)="carregarSugestoes()" class="input w-full" placeholder="Ex.: Boa Viagem" />
+      <datalist id="sugestoes-home">
+        @for (sugestao of sugestoes(); track sugestao) {
+          <option [value]="sugestao"></option>
+        }
+      </datalist>
     </label>
     <button class="btn btn-primary" type="submit">Buscar imóveis</button>
   </form>

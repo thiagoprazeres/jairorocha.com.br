@@ -5,9 +5,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { catchError, of, startWith, switchMap } from 'rxjs';
 import { ImovelService } from '../../../services/imovel.service';
 
-function normalizar(texto: string): string {
-  return texto.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
-}
+import { normalizar, sugestoesDeBusca } from './sugestoes';
 
 function numero(valor: string | null, minimo: number): number | null {
   if (valor === null || !valor.trim()) return null;
@@ -48,6 +46,8 @@ export class Busca {
       )),
     ),
   );
+
+  protected readonly sugestoes = computed(() => sugestoesDeBusca(this.catalogo() ?? []));
 
   protected readonly tipos = computed(() => {
     const tipos = new Map((this.catalogo() ?? []).map(i => [i.tipoImovel.id, i.tipoImovel]));
