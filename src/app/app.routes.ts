@@ -43,6 +43,11 @@ export const routes: Routes = [
     },
   },
   {
+    path: 'imoveis/:categoriaSlug/:tipoSlug/:codigo',
+    component: DetalheImovelComponent,
+    resolve: { imovel: imovelResolver },
+  },
+  {
     path: 'imoveis/:categoriaSlug/:tipoSlug/:urlCustom/:id',
     component: DetalheImovelComponent,
     resolve: {

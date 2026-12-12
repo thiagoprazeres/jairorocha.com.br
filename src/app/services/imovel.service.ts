@@ -9,6 +9,8 @@ import { ImovelSmartRequest } from '../interfaces/imovel-smart-request';
 // import { imoveis } from '../data/imoveis.data';
 import { environment } from '../../environments/environment';
 
+import { catalogoComCodigos, normalizarCodigo } from '../utils/url-imovel';
+
 @Injectable({
   providedIn: 'root',
 })
@@ -44,6 +46,16 @@ export class ImovelService {
 
   getImovelById(id: string): Observable<Imovel> {
     return this.http.get<Imovel>(`${this.apiUrl}/imoveis/${id}`);
+  }
+
+  getImovelPorCodigo(codigo: string): Observable<Imovel | null> {
+    const referencia = normalizarCodigo(codigo);
+    if (this.apiUrl === '/api') {
+      return this.http.get<Imovel | null>(`${this.apiUrl}/imoveis/por-codigo/${encodeURIComponent(referencia)}`);
+    }
+    return this.getAllImoveis().pipe(
+      map(imoveis => catalogoComCodigos(imoveis).find(i => i.codigoUrl === referencia) ?? null),
+    );
   }
 
   getAllImoveis(): Observable<Imovel[]> {

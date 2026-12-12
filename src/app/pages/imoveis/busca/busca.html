@@ -67,7 +67,7 @@
     </p>
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       @for (imovel of visiveis(); track imovel.id) {
-        <a [routerLink]="['/imoveis', imovel.tipoImovel.categoriaImovel.slug, imovel.tipoImovel.slug, imovel.urlCustom, imovel.id]"
+        <a [routerLink]="urlImovel(imovel)"
            class="card overflow-hidden border border-base-300 bg-base-100 shadow-sm hover:shadow-md">
           <img
             [appFotoImovel]="imovel.urlFotoDestaqueMiniatura || imovel.urlFotoDestaque"

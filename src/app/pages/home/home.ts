@@ -21,6 +21,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ImovelService } from '../../services/imovel.service';
 import { sugestoesDeBusca } from '../imoveis/busca/sugestoes';
 import { FotoImovel } from '../../directives/foto-imovel';
+import { urlImovel } from '../../utils/url-imovel';
 
 register();
 @Component({
@@ -32,6 +33,8 @@ register();
   styleUrl: './home.css',
 })
 export class Home implements OnInit {
+  protected readonly urlImovel = urlImovel;
+
   spaceBetween = 10;
   imoveis: Imovel[] | null = null;
   imoveisDestaqueBanner: Imovel[] | null = null;

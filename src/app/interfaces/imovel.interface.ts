@@ -6,6 +6,7 @@ import { TipoPadraoImovel } from './tipo-padrao-imovel';
 export interface Imovel {
   id: number;
   codigoReferenciaImovel: string;
+  codigoUrl?: string;
   nomeImovel: string;
   preco: number;
   precoLocacao: number;

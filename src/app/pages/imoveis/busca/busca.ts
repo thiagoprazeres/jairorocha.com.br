@@ -7,6 +7,7 @@ import { ImovelService } from '../../../services/imovel.service';
 
 import { normalizar, sugestoesDeBusca } from './sugestoes';
 import { FotoImovel } from '../../../directives/foto-imovel';
+import { urlImovel } from '../../../utils/url-imovel';
 
 function numero(valor: string | null, minimo: number): number | null {
   if (valor === null || !valor.trim()) return null;
@@ -20,6 +21,8 @@ function numero(valor: string | null, minimo: number): number | null {
   templateUrl: './busca.html',
 })
 export class Busca {
+  protected readonly urlImovel = urlImovel;
+
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly imoveis = inject(ImovelService);

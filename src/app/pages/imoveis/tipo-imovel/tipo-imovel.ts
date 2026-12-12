@@ -6,6 +6,7 @@ import { CategoriaImovel as CategoriaImovelInterface } from '../../../interfaces
 import { Imovel } from '../../../interfaces/imovel.interface';
 import { tiposImoveis } from '../../../data/enum.data';
 import { FotoImovel } from '../../../directives/foto-imovel';
+import { urlImovel } from '../../../utils/url-imovel';
 
 @Component({
   selector: 'app-tipo-imovel',
@@ -15,6 +16,8 @@ import { FotoImovel } from '../../../directives/foto-imovel';
   standalone: true,
 })
 export class TipoImovel implements OnInit {
+  protected readonly urlImovel = urlImovel;
+
   categoria: CategoriaImovelInterface | undefined;
   tipo: TipoImovelInterface | undefined;
   outrosTipos: TipoImovelInterface[] = [];

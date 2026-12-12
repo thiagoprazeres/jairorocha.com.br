@@ -83,6 +83,19 @@ export const serverRoutes: ServerRoute[] = [
     },
   },
   {
+    path: 'imoveis/:categoriaSlug/:tipoSlug/:codigo',
+    fallback: PrerenderFallback.Client,
+    renderMode: RenderMode.Prerender,
+    async getPrerenderParams() {
+      if (environment.apiUrl !== '/api') return [];
+      return (await loadCatalog()).flatMap(i => i.codigoUrl ? [{
+        categoriaSlug: i.tipoImovel.categoriaImovel.slug,
+        tipoSlug: i.tipoImovel.slug,
+        codigo: i.codigoUrl,
+      }] : []);
+    },
+  },
+  {
     path: 'imoveis/:categoriaSlug/:tipoSlug/:urlCustom/:id',
     fallback: PrerenderFallback.Client,
     renderMode: RenderMode.Prerender,

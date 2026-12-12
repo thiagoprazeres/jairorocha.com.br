@@ -111,7 +111,7 @@
             <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 xl:grid-cols-3">
               @for (imovel of imoveisFiltrados; track imovel.id) {
               <a
-                [href]="`/imoveis/${imovel.tipoImovel.categoriaImovel.slug}/${imovel.tipoImovel.slug}/${imovel.urlCustom}/${imovel.id}`"
+                [href]="urlImovel(imovel)"
                 class="card bg-primary-content border-neutral-200 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
               >
                 @if(imovel.novos){

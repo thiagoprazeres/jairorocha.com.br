@@ -3,10 +3,11 @@ import {
   CUSTOM_ELEMENTS_SCHEMA,
   inject,
   OnInit,
+  OnDestroy,
   PLATFORM_ID,
   ChangeDetectionStrategy,
 } from '@angular/core';
-import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { CommonModule, DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
 import { LgGalleryComponent, type LgGalleryItem } from '@lightgallery/angular';
 import { withThumbnail } from '@lightgallery/angular/plugins/thumbnail';
@@ -19,6 +20,8 @@ import { SituacaoEmpreendimento } from '../../../interfaces/situacao-empreendime
 import { EstagioObra } from '../../../interfaces/estagio-obra';
 import { FotoImovel } from '../../../directives/foto-imovel';
 
+import { urlImovel } from '../../../utils/url-imovel';
+
 @Component({
   selector: 'app-detalhe-imovel',
   standalone: true,
@@ -27,7 +30,9 @@ import { FotoImovel } from '../../../directives/foto-imovel';
   changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './detalhe-imovel.html',
 })
-export class DetalheImovelComponent implements OnInit {
+export class DetalheImovelComponent implements OnInit, OnDestroy {
+  private readonly document = inject(DOCUMENT);
+  private canonical?: HTMLLinkElement;
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   protected readonly galleryFeatures = [withZoom(), withThumbnail()];
   protected gallerySlides: LgGalleryItem[] = [];
@@ -54,6 +59,7 @@ export class DetalheImovelComponent implements OnInit {
     this.route.data.subscribe((data: any) => {
       // console.log(data['imovel']);
       this.imovel = data['imovel'];
+      this.atualizarUrlCanonica();
       this.gallerySlides = (this.imovel.fotoImovelList ?? []).map((foto, index) => {
         const caption = `${this.imovel.nomeImovel} - Foto ${index + 1}`;
         return { src: foto.url, thumb: foto.url, alt: caption, caption };
@@ -73,4 +79,15 @@ export class DetalheImovelComponent implements OnInit {
     });
   }
 
+  ngOnDestroy(): void {
+    this.canonical?.remove();
+  }
+
+  private atualizarUrlCanonica(): void {
+    this.canonical ??= this.document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]')
+      ?? this.document.createElement('link');
+    this.canonical.rel = 'canonical';
+    this.canonical.href = 'https://jairorocha.com.br' + urlImovel(this.imovel);
+    if (!this.canonical.isConnected) this.document.head.appendChild(this.canonical);
+  }
 }
