@@ -2,11 +2,15 @@
 <swiper-container navigation autoplay class="max-w-7xl m-auto">
   @if(imoveis){ @for (imovel of imoveisDestaqueBanner; track imovel.id; let idx
   = $index) {
-  <swiper-slide
-    [style.backgroundImage]="`url(${imovel.urlFotoDestaque})`"
-    class="h-[600px] md:h-[720px] bg-cover"
-  >
-    <div class="mx-auto flex h-full max-w-7xl items-end justify-start">
+  <swiper-slide class="relative h-[600px] md:h-[720px]">
+    <img
+      [appFotoImovel]="imovel.urlFotoDestaque"
+      alt=""
+      [attr.loading]="idx === 0 ? 'eager' : 'lazy'"
+      [attr.fetchpriority]="idx === 0 ? 'high' : null"
+      class="absolute inset-0 h-full w-full object-cover object-left-top"
+    />
+    <div class="relative mx-auto flex h-full max-w-7xl items-end justify-start">
       <div
         class="card mb-8 ml-4 w-2/3 max-w-72 bg-white/90 shadow-none backdrop-blur-xs motion-safe:animate-fade-in-up"
       >
@@ -190,9 +194,12 @@
       >
         <figure>
           <img
-            [src]="imovel.urlFotoDestaque"
+            [appFotoImovel]="imovel.urlFotoDestaqueMiniatura || imovel.urlFotoDestaque"
+            [fotoOriginal]="imovel.urlFotoDestaque"
+            loading="lazy"
+            decoding="async"
             [alt]="imovel.nomeImovel"
-            class="h-auto md:h-64 w-full object-cover"
+            class="h-52 w-full object-cover md:h-64"
           />
         </figure>
         <div class="card-body">

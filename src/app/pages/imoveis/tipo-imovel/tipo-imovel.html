@@ -140,19 +140,14 @@
                 </div>
                 } }
                 <figure>
-                  @if (imovel.urlFotoDestaque) {
                   <img
-                    [src]="imovel.urlFotoDestaque"
+                    [appFotoImovel]="imovel.urlFotoDestaqueMiniatura || imovel.urlFotoDestaque"
+                    [fotoOriginal]="imovel.urlFotoDestaque"
                     [alt]="imovel.nomeImovel"
+                    [attr.loading]="$index < 3 ? 'eager' : 'lazy'"
+                    decoding="async"
                     class="h-48 w-full object-cover"
                   />
-                  } @else {
-                  <div
-                    class="flex h-48 w-full items-center justify-center bg-gray-200"
-                  >
-                    <span class="text-gray-500">Sem imagem</span>
-                  </div>
-                  }
                 </figure>
                 <div class="card-body">
                   <h2 class="card-title">{{ imovel.nomeImovel }}</h2>

@@ -6,6 +6,7 @@ import { catchError, of, startWith, switchMap } from 'rxjs';
 import { ImovelService } from '../../../services/imovel.service';
 
 import { normalizar, sugestoesDeBusca } from './sugestoes';
+import { FotoImovel } from '../../../directives/foto-imovel';
 
 function numero(valor: string | null, minimo: number): number | null {
   if (valor === null || !valor.trim()) return null;
@@ -15,7 +16,7 @@ function numero(valor: string | null, minimo: number): number | null {
 
 @Component({
   selector: 'app-busca',
-  imports: [CurrencyPipe, RouterLink],
+  imports: [CurrencyPipe, RouterLink, FotoImovel],
   templateUrl: './busca.html',
 })
 export class Busca {

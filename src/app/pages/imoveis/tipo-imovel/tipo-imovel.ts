@@ -5,10 +5,11 @@ import { TipoImovel as TipoImovelInterface } from '../../../interfaces/tipo-imov
 import { CategoriaImovel as CategoriaImovelInterface } from '../../../interfaces/categoria-imovel';
 import { Imovel } from '../../../interfaces/imovel.interface';
 import { tiposImoveis } from '../../../data/enum.data';
+import { FotoImovel } from '../../../directives/foto-imovel';
 
 @Component({
   selector: 'app-tipo-imovel',
-  imports: [CommonModule],
+  imports: [CommonModule, FotoImovel],
   templateUrl: './tipo-imovel.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,

@@ -17,11 +17,12 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { situacoesEmpreendimentos, estagiosObra } from '../../../data/enum.data';
 import { SituacaoEmpreendimento } from '../../../interfaces/situacao-empreendimento';
 import { EstagioObra } from '../../../interfaces/estagio-obra';
+import { FotoImovel } from '../../../directives/foto-imovel';
 
 @Component({
   selector: 'app-detalhe-imovel',
   standalone: true,
-  imports: [CommonModule, LgGalleryComponent],
+  imports: [CommonModule, LgGalleryComponent, FotoImovel],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './detalhe-imovel.html',

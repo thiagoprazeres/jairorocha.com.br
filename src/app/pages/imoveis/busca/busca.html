@@ -69,9 +69,14 @@
       @for (imovel of visiveis(); track imovel.id) {
         <a [routerLink]="['/imoveis', imovel.tipoImovel.categoriaImovel.slug, imovel.tipoImovel.slug, imovel.urlCustom, imovel.id]"
            class="card overflow-hidden border border-base-300 bg-base-100 shadow-sm hover:shadow-md">
-          @if (imovel.urlFotoDestaque) {
-            <img [src]="imovel.urlFotoDestaque" alt="" loading="lazy" class="aspect-video w-full object-cover" />
-          }
+          <img
+            [appFotoImovel]="imovel.urlFotoDestaqueMiniatura || imovel.urlFotoDestaque"
+            [fotoOriginal]="imovel.urlFotoDestaque"
+            alt=""
+            [attr.loading]="$index < 3 ? 'eager' : 'lazy'"
+            decoding="async"
+            class="aspect-video w-full object-cover"
+          />
           <div class="card-body">
             <h2 class="card-title">{{ imovel.nomeImovel }}</h2>
             <p>{{ imovel.nomeBairro }}{{ imovel.nomeBairro && imovel.nomeCidade ? ', ' : '' }}{{ imovel.nomeCidade }}</p>

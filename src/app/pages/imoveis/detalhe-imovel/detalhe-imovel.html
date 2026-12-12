@@ -75,7 +75,8 @@
       @for (foto of imovel.fotoImovelList; track $index) {
       <swiper-slide class="flex h-auto max-h-[800px] items-center justify-center">
         <img
-          [src]="foto.url"
+          [appFotoImovel]="foto.url"
+          [attr.loading]="$first ? 'eager' : 'lazy'"
           [alt]="imovel.nomeImovel + ' - Foto ' + ($index + 1)"
           class="h-full w-full object-cover"
         />

@@ -20,11 +20,12 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ImovelService } from '../../services/imovel.service';
 import { sugestoesDeBusca } from '../imoveis/busca/sugestoes';
+import { FotoImovel } from '../../directives/foto-imovel';
 
 register();
 @Component({
   selector: 'app-home',
-  imports: [CurrencyPipe, Imoveis],
+  imports: [CurrencyPipe, Imoveis, FotoImovel],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   templateUrl: './home.html',
   changeDetection: ChangeDetectionStrategy.Eager,

@@ -32,6 +32,7 @@ export interface Imovel {
   caracteristicasEmpreendimentoList: string[];
   urlCustom: string;
   urlFotoDestaque: string;
+  urlFotoDestaqueMiniatura?: string;
   tipoImovel: TipoImovel;
   tipoPadraoImovel?: TipoPadraoImovel;
   fotoImovelList: FotoImovel[];

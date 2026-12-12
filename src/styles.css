@@ -73,3 +73,9 @@ h1, h2, h3, .title {
 swiper-container {
   --swiper-theme-color: #fefefe;
 }
+
+img.foto-imovel-placeholder {
+  background-color: #f5f5f5;
+  object-fit: contain;
+  padding: clamp(1rem, 6%, 3rem);
+}
